@@ -1,0 +1,4 @@
+node_modules/
+skool.db
+skool.db-*
+*.log

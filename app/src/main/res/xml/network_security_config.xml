@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dev-only: this app talks to a plain-HTTP backend on the local network (see
+  backend/README.md), so cleartext (non-HTTPS) traffic is allowed for the whole app.
+  Tighten this before ever deploying outside a trusted local network.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

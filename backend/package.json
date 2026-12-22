@@ -1,0 +1,18 @@
+{
+  "name": "skool-backend",
+  "version": "0.1.0",
+  "description": "Minimal progress backend for the Skool learning games app: stores per-student XP/level and game result history.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
