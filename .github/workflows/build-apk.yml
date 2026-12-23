@@ -14,15 +14,19 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: android-actions/setup-android@v3
       - name: Install Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          if sdkmanager --channel=3 "platforms;android-37" "build-tools;37.0.0"; then
+          set -x
+          echo "ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls "$ANDROID_HOME/cmdline-tools" || true
+          SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          if "$SDKMANAGER" --channel=3 "platforms;android-37" "build-tools;37.0.0"; then
             echo "SDK 37 installed"
           else
             echo "SDK 37 unavailable, falling back to SDK 36"
-            sdkmanager "platforms;android-36" "build-tools;36.0.0"
+            "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
             grep -rlE "compileSdk|targetSdk" --include="*.kts" --include="*.gradle" . | xargs sed -i -E "s/(compileSdk|targetSdk)([[:space:]]*=?[[:space:]]*)37/\1\236/g"
             grep -rnE "compileSdk|targetSdk" --include="*.kts" --include="*.gradle" . || true
           fi
