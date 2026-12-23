@@ -32,6 +32,8 @@ jobs:
           fi
       - name: Build debug APK
         run: |
+          sed -i '/foojay-resolver/d' settings.gradle.kts settings.gradle 2>/dev/null || true
+          rm -f gradle/gradle-daemon-jvm.properties
           chmod +x ./gradlew && ./gradlew assembleDebug --console=plain
           cp app/build/outputs/apk/debug/app-debug.apk ScoolDay-v1.0.apk
       - uses: actions/upload-artifact@v4
